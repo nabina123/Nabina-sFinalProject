@@ -8,298 +8,228 @@
 - **SEO:** 82
 
 ## Issues
+# Project Audit
+
 ## Issue 1: Weather Not Loading
 
-**Severity:** Low  
-**Area:** Weather
+**What:** The weather information does not load and the page continues to display "Loading weather…".
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the section where the weather information is displayed.
-3. Wait for the weather information to load.
-4. Observe that the weather information does not appear and the loading text remains on the screen.
+**Where:** `js/app.js`, `loadWeather()` function and the `#weather` element in `index.html`.
 
-### Expected Result
-The weather information should load and display on the page.
+**Evidence:** The weather section remains on the loading message instead of displaying the current temperature.
 
-### Actual Result
-The weather information does not load and only the loading text is displayed.
+**Who it affects:** All users trying to view the current weather information.
 
-----------------------------------------------------------------------------
-## Issue 2: Searching for "pottery" Returns No Result; "Pottery" Works
+**Root cause:** The weather feature has problems with the API request and response handling. The deployed HTTPS site also attempts to call the weather API using HTTP.
 
-**Severity:** Medium  
-**Area:** JavaScript
+**Severity:** low
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the search field.
-3. Enter "pottery".
-4. Observe that no results are displayed.
-5. Change the search term to "Pottery".
-6. Observe that the expected result is displayed.
+---
 
-### Expected Result
-The search should be case-insensitive, so both "pottery" and "Pottery" should return the same result.
+## Issue 2: Search Is Case-Sensitive
 
-### Actual Result
-"pottery" returns no result, while "Pottery" returns the expected result.
+**What:** Searching for "pottery" returns no results, while "Pottery" returns the expected event.
 
-### Recommendation
-Update the JavaScript search logic to perform a case-insensitive comparison.
-----------------------------------------------------------------------------
-## Issue 3: No Labels in Textboxes
+**Where:** `js/app.js`, search input listener.
 
-**Severity:** Low  
-**Area:** HTML
+**Evidence:** Searching with lowercase "pottery" displays no matching event, while "Pottery" works.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the form section.
-3. Observe the textboxes.
-4. Notice that the textboxes do not have labels.
+**Who it affects:** Users who enter search terms using different capitalization from the event title.
 
-### Expected Result
-Each textbox should have a clear label describing what information the user should enter.
+**Root cause:** `includes()` performs a case-sensitive comparison, and the event title and search term are not converted to the same case before comparison.
 
-### Actual Result
-The textboxes do not have labels.
+**Severity:** Medium
 
-### Recommendation
-Add labels to each textbox and associate them with the corresponding input fields.
-----------------------------------------------------------------------------
+---
+
+## Issue 3: Form Fields Do Not Have Labels
+
+**What:** The RSVP form uses placeholders but does not provide labels for its input fields.
+
+**Where:** `index.html`, RSVP form.
+
+**Evidence:** The Name, Email and other form controls have no associated `<label>` elements.
+
+**Who it affects:** Users who rely on clear form labels, including users of assistive technologies.
+
+**Root cause:** Labels were not added and associated with the form controls.
+
+**Severity:** Medium
+
+---
+
 ## Issue 4: Form Fields Are Not Required
 
-**Severity:** Medium  
-**Area:** HTML
+**What:** The RSVP form can be submitted without completing necessary fields.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the form section.
-3. Leave the input fields empty.
-4. Click the submit button.
-5. Observe that the form can be submitted without completing the fields.
+**Where:** `index.html`, RSVP form, and `js/app.js`, form submission handler.
 
-### Expected Result
-Required fields should be completed before the form can be submitted.
+**Evidence:** The form input elements do not use the `required` attribute, and not all fields are validated before processing.
 
-### Actual Result
-The form can be submitted with empty fields.
+**Who it affects:** Users submitting the RSVP form and anyone relying on the submitted RSVP information.
 
-### Recommendation
-Add required validation to the necessary form fields.
--------------------------------------------------------------------------
+**Root cause:** Required-field validation has not been implemented consistently.
+
+**Severity:** Medium
+
+---
+
 ## Issue 5: Form Fields Accept Only Spaces
 
-**Severity:** Medium  
-**Area:** JavaScript / Form Validation
+**What:** Form fields accept whitespace-only values as valid input.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the form section.
-3. Enter only spaces in the input fields.
-4. Click the submit button.
-5. Observe that the form accepts the input.
+**Where:** `js/app.js`, RSVP form submission handler.
 
-### Expected Result
-The form should reject input that contains only spaces.
+**Evidence:** Entering only spaces can pass the current empty-string check because a string containing spaces is not equal to an empty string.
 
-### Actual Result
-The form accepts fields containing only spaces as valid input.
+**Who it affects:** Users submitting RSVP information and the quality of stored RSVP data.
 
-### Recommendation
-Trim the input values and validate that they contain actual text before allowing the form to be submitted.
--------------------------------------------------------------------------
-## Issue 6: Search Does Not Work Through Project Description
+**Root cause:** Input values are not trimmed before validation.
 
-**Severity:** Medium  
-**Area:** JavaScript
+**Severity:** Medium
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the project search field.
-3. Enter a word that appears only in a project's description.
-4. Observe that the matching project is not displayed.
+---
 
-### Expected Result
-The search should return projects when the search term matches the project title, category, or description.
+## Issue 6: Search Does Not Include Event Description
 
-### Actual Result
-Projects cannot be found by searching for text contained in their descriptions.
+**What:** Searching for a word that appears in an event description does not return the event.
 
-### Recommendation
-Update the JavaScript search logic to include the project description when filtering projects.
+**Where:** `js/app.js`, search input listener.
 
--------------------------------------------------------------------------
-## Issue 7: Mixed Content on Deployed Website (usees HTTP instaed of HTTPS)
+**Evidence:** The search logic checks `events[i].title.includes(term)` but does not check `events[i].description`.
 
-**Severity:** High  
-**Area:** Security / API
+**Who it affects:** Users trying to find events using words from event descriptions.
 
-### Issue Body: Steps to Reproduce
-1. Open the deployed application.
-2. Open the browser Developer Tools.
-3. Go to the Console.
-4. Observe the Mixed Content error related to the weather API.
+**Root cause:** The search logic only searches the event title.
 
-### Expected Result
-The deployed HTTPS website should request the weather API using HTTPS.
+**Severity:** Medium
 
-### Actual Result
-The HTTPS website attempts to request the weather API using HTTP, and the browser blocks the request.
+---
 
-### Recommendation
-Change the weather API URL from HTTP to HTTPS.
+## Issue 7: Mixed Content on Deployed Website
 
--------------------------------------------------------------------------
+**What:** The deployed HTTPS website attempts to request weather information from an HTTP URL.
+
+**Where:** `js/app.js`, `loadWeather()` function.
+
+**Evidence:** The browser Console reports a Mixed Content error and blocks the weather API request on the deployed HTTPS site.
+
+**Who it affects:** Users accessing the deployed version of the website.
+
+**Root cause:** The weather API URL starts with `http://` while the deployed website uses HTTPS.
+
+**Severity:** low
+
+---
+
 ## Issue 8: RSVP Data Causes Invalid JSON Error
 
-**Severity:** High  
-**Area:** JavaScript / Local Storage
+**What:** Loading stored RSVP data produces the Console error `"[object Object]" is not valid JSON`.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Submit an RSVP.
-3. Open the browser Developer Tools.
-4. Go to the Console.
-5. Observe the error: `"[object Object]" is not valid JSON`.
+**Where:** `js/app.js`, RSVP storage and `renderRecent()`.
 
-### Expected Result
-The RSVP data should be stored and retrieved correctly without any console errors.
+**Evidence:** RSVP data is saved using `localStorage.setItem('rsvps', rsvps)` but later retrieved using `JSON.parse()`.
 
-### Actual Result
-The RSVP data is stored incorrectly, causing a JSON parsing error when the application tries to retrieve it.
+**Who it affects:** Users submitting RSVPs or viewing recent RSVP information.
 
-### Recommendation
-Convert the RSVP array to a JSON string using `JSON.stringify()` before saving it to localStorage.
+**Root cause:** The RSVP array is stored directly instead of being converted to a JSON string before being saved to localStorage.
 
----------------------------------------------------------
+**Severity:** High
+
+---
+
 ## Issue 9: Dropdown Width Is Inconsistent with Other Form Fields
 
-**Severity:** Low  
-**Area:** CSS / UI
+**What:** The event dropdown does not visually match the width of the other RSVP form fields.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the RSVP form.
-3. Compare the width of the event dropdown with the Name, Email, and message fields.
-4. Observe that the dropdown has a different width from the other form fields.
+**Where:** `css/style.css`, RSVP form field styles.
 
-### Expected Result
-All form fields should have a consistent width and alignment.
+**Evidence:** The dropdown appears narrower than the Name, Email and message fields even though the controls share the same CSS width declaration.
 
-### Actual Result
-The event dropdown is narrower than the other form fields.
+**Who it affects:** All users viewing the RSVP form.
 
-### Recommendation
-Update the CSS so the dropdown and other form fields have consistent widths.
+**Root cause:** Different form control box-sizing/default browser rendering causes the select element to display differently from the other controls.
 
---------------------------------------------------
+**Severity:** Low
+
+---
+
 ## Issue 10: User Input Is Rendered as HTML
 
-**Severity:** High  
-**Area:** JavaScript / Security
+**What:** User-provided form input can be interpreted as HTML when it is displayed on the page.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Go to the RSVP form.
-3. Enter HTML markup into a text field.
-4. Submit the form.
-5. Observe that the application interprets the input as HTML instead of displaying it as plain text.
+**Where:** `js/app.js`, RSVP success message and recent RSVP rendering.
 
-### Expected Result
-User input should be displayed as plain text and should not be interpreted as HTML.
+**Evidence:** User-controlled values such as `name` are concatenated into content assigned using `innerHTML`.
 
-### Actual Result
-HTML entered by the user is interpreted and rendered by the application.
+**Who it affects:** Users viewing dynamically rendered RSVP content.
 
-### Recommendation
-Avoid inserting user-provided input using `innerHTML`. Handle user input as plain text and apply appropriate validation and output encoding.
+**Root cause:** User-controlled input is inserted into the DOM using `innerHTML` rather than being handled strictly as text.
 
--------------------------------------------------------
+**Severity:** High
+
+---
+
 ## Issue 11: API Key Is Exposed in Client-Side JavaScript
 
-**Severity:** High  
-**Area:** Security / JavaScript
+**What:** A newsletter API key variable is visible in the JavaScript source and is also logged to the browser Console.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Open Developer Tools.
-3. View the JavaScript source or Console.
-4. Observe that the newsletter API key is visible.
+**Where:** `js/app.js`, beginning of the file.
 
-### Expected Result
-Sensitive API keys should not be exposed in client-side JavaScript or logged to the browser Console.
+**Evidence:** The code contains `NEWSLETTER_API_KEY` and logs its value using `console.log()`.
 
-### Actual Result
-The newsletter API key is stored directly in `app.js` and logged to the Console.
+**Who it affects:** The application owner if a real sensitive credential is stored this way.
 
-### Recommendation
-Remove sensitive credentials from client-side JavaScript and do not log them to the browser Console.
+**Root cause:** A credential-like value is stored directly in client-side JavaScript and logged to the Console.
 
----------------------------------------
-## Issue 12: No Keyboard Focus Indicator in the form
+**Severity:** High
 
-**Severity:** medium  
-**Area:** Accessibility / CSS
+**Note:** The current value is labelled `DEMO-KEY-not-real-123`, so the demonstrated key appears to be a non-real/demo value. The security concern applies if a real credential is stored this way.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Use the Tab key to navigate through interactive elements.
-3. Observe the focused buttons and form controls.
-4. Notice that there is no visible focus outline.
+---
 
-### Expected Result
-Keyboard users should be able to clearly identify which interactive element currently has focus.
+## Issue 12: No Keyboard Focus Indicator
 
-### Actual Result
-The CSS removes the focus outline from all elements.
+**What:** Keyboard users cannot clearly see which interactive element currently has focus.
 
-### Recommendation
-Provide a clearly visible focus style for keyboard navigation instead of removing the focus indicator.
+**Where:** `css/style.css`, global focus rule.
 
---------------------------------------------------
+**Evidence:** The stylesheet contains `*:focus { outline: none; }`, which removes the default focus outline.
+
+**Who it affects:** Keyboard users navigating through links, buttons and form controls.
+
+**Root cause:** The global CSS removes focus outlines without providing a replacement visible focus style.
+
+**Severity:** Medium
+
+---
+
 ## Issue 13: Document Does Not Have a Meta Description
 
-**Severity:** Low  
-**Area:** SEO / HTML
+**What:** The webpage does not contain a meta description.
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Open Developer Tools.
-3. Run a Lighthouse audit.
-4. Go to the SEO section.
-5. Observe that Lighthouse reports "Document does not have a meta description."
+**Where:** `index.html`, `<head>` section.
 
-### Expected Result
-The page should include a meta description that summarizes the content of the website.
+**Evidence:** Lighthouse reports "Document does not have a meta description," and the `<head>` does not contain a `<meta name="description">` element.
 
-### Actual Result
-The document does not contain a meta description.
+**Who it affects:** Search visibility and users viewing the page through search-engine results.
 
-### Recommendation
-Add a clear and concise meta description inside the `<head>` section of the HTML document.
+**Root cause:** A meta description was not included in the document's `<head>`.
 
+**Severity:** Low
 
------------------------------------
-## Issue 14: Layout Shift When Event Content Loads
+---
 
-**Severity:** Medium  
-**Area:** Performance / JavaScript / CSS
+## Issue 14: Layout Shifts Occur During Page Load
 
-### Issue Body: Steps to Reproduce
-1. Open the application.
-2. Open Developer Tools.
-3. Run a Lighthouse audit.
-4. Review the Performance results.
-5. Observe that Lighthouse reports layout shifts during page load.
-6. Observe that the events container is initially empty and event cards are dynamically added after the event data loads.
+**What:** Lighthouse reports layout shifts while the page is loading.
 
-### Expected Result
-The page layout should remain stable while event content is loading.
+**Where:** Page layout and dynamically loaded content, particularly the event-loading area in `index.html` and `js/app.js`.
 
-### Actual Result
-Lighthouse reports layout shifts during page load, and the events section dynamically adds content after the initial page render.
+**Evidence:** Lighthouse reports a layout-shift insight. The `#events` container starts empty, and `loadEvents()` later inserts event cards after `data/events.json` loads.
 
-### Recommendation
-Investigate the dynamically loaded events section as a possible layout shift contributor and reserve appropriate layout space while event content is loading.
+**Who it affects:** Users viewing the page while content is initially loading.
+
+**Root cause:** The exact layout-shift culprit has not yet been confirmed. Dynamically inserted event content is a possible contributor because the events container changes after the initial page render.
+
+**Severity:** Medium
