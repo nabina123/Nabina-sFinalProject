@@ -36,13 +36,15 @@
   <div style="clear:both"></div>
 
   <h4 id="rsvp">RSVP for an event</h4>
-  <form id="rsvp-form">
-    <input type="text" id="name" placeholder="Your name">
-    <input type="text" id="email" placeholder="Email">
-    <select id="event-select"></select>
-    <textarea id="message" placeholder="Anything we should know?"></textarea>
-    <button type="submit" class="submit">Send RSVP</button>
-  </form>
+  //added field as required and type of field
+<form id="rsvp-form">
+  <input type="text" id="name" placeholder="Your name" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <select id="event-select" required></select>
+  <textarea id="message" placeholder="Anything we should know?"></textarea>
+  <button type="submit" class="submit">Send RSVP</button>
+</form>
+
   <div id="success" class="success"></div>
 
   <div id="recent">

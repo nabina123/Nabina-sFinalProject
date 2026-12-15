@@ -233,3 +233,17 @@
 **Root cause:** The exact layout-shift culprit has not yet been confirmed. Dynamically inserted event content is a possible contributor because the events container changes after the initial page render.
 
 **Severity:** Medium
+
+## Issue  15: Email Field Does Not Validate Input Type
+
+**What:** The email field accepts text that is not a valid email address.
+
+**Where:** `index.html`, RSVP form email input.
+
+**Evidence:** The email field uses `type="text"`, so users can enter values that are not in an email format.
+
+**Who it affects:** Users submitting the RSVP form and the quality of the RSVP information collected.
+
+**Root cause:** The email input is defined as a text field and no email-format validation is implemented.
+
+**Severity:** Medium
