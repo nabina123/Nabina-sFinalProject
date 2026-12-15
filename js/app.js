@@ -126,7 +126,9 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   // Store RSVP data as JSON so it can be parsed correctly
   localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
-  document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+  //inner html is changed to textcontent for rendering
+  document.getElementById('success').textContent =
+  'Thanks ' + name + ', see you there!';
   renderRecent();
 });
 
@@ -134,8 +136,15 @@ function renderRecent() {
   rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
   var list = document.getElementById('recent-list');
   list.innerHTML = '';
+
   for (var i = 0; i < rsvps.length; i++) {
-    list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+    var li = document.createElement('li');
+    
+    //list.innerHTML rendering is changed to textcontent
+    li.textContent =
+      rsvps[i].name + ' is going to ' + rsvps[i].event;
+
+    list.appendChild(li);
   }
 }
 
