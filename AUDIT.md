@@ -263,4 +263,16 @@
 
 **Severity:** Medium
 
+## Issue 17: HTML Element Missing Language Attribute
 
+**What:** The HTML document does not specify the language of the website.
+
+**Where:** `index.html`, opening `<html>` tag.
+
+**Evidence:** Lighthouse reports that the `<html>` element does not have a `[lang]` attribute. The code currently uses `<html>` instead of `<html lang="en">`.
+
+**Who it affects:** Users who rely on screen readers and other assistive technologies.
+
+**Root cause:** The `lang` attribute was not added to the HTML element.
+
+**Severity:** Medium
