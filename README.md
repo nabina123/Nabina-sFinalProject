@@ -41,6 +41,7 @@ I used Lighthouse to review the website's performance, accessibility, best pract
 - **Best Practices:** 
 - **SEO:** 
 
+
 ### Audit Improvements
 
 The audit identified issues related to form validation, accessibility, JavaScript errors, weather API requests, search behavior, safe rendering of user input, and SEO. I worked through the issues individually and documented them in `AUDIT.md`.

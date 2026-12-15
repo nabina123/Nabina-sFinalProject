@@ -169,3 +169,18 @@ body {
   padding: 20px;
   margin-top: 40px;
 }
+
+/* Offline message styling */
+.offline-message {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  padding: 12px;
+  margin: 15px 0;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.offline-message[hidden] {
+  display: none;
+}
