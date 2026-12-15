@@ -54,7 +54,7 @@
 
 **Root cause:** Labels were not added and associated with the form controls.
 
-**Severity:** Medium
+**Severity:** low
 
 ---
 
@@ -70,7 +70,7 @@
 
 **Root cause:** Required-field validation has not been implemented consistently.
 
-**Severity:** Medium
+**Severity:** High
 
 ---
 
@@ -86,7 +86,7 @@
 
 **Root cause:** Input values are not trimmed before validation.
 
-**Severity:** Medium
+**Severity:** High
 
 ---
 
@@ -118,7 +118,7 @@
 
 **Root cause:** The weather API URL starts with `http://` while the deployed website uses HTTPS.
 
-**Severity:** low
+**Severity:** medium
 
 ---
 
@@ -150,7 +150,7 @@
 
 **Root cause:** Different form control box-sizing/default browser rendering causes the select element to display differently from the other controls.
 
-**Severity:** Low
+**Severity:** Medium
 
 ---
 
