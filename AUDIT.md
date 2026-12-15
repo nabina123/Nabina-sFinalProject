@@ -247,3 +247,20 @@
 **Root cause:** The email input is defined as a text field and no email-format validation is implemented.
 
 **Severity:** Medium
+
+## Issue 16: Logo Image Missing Alt Attribute
+
+**What:** The website logo does not have an alt attribute.
+
+**Where:** `index.html`, header section.
+
+**Evidence:** The logo image is defined as:
+`<img src="img/logo.svg" class="logo">`
+
+**Who it affects:** Users who rely on screen readers to understand image content.
+
+**Root cause:** The alt attribute was not included in the image element.
+
+**Severity:** Medium
+
+
