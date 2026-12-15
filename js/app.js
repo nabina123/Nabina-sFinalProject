@@ -111,12 +111,20 @@ function loadWeather() {
 
 // RSVP form
 document.getElementById('rsvp-form').addEventListener('submit', function (e) {
-  var name = document.getElementById('name').value;
-  var email = document.getElementById('email').value;
+  e.preventDefault();
+ //added .trim and alret validation for name and email
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
   var eventId = document.getElementById('event-select').value;
 
   if (name == '') {
     alert('Please enter your name');
+    return;
+  }
+
+  if (email == '') {
+    alert('Please enter your email');
+    return;
   }
 
   var ev;
