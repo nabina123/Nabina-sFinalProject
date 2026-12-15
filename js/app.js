@@ -8,17 +8,89 @@ console.log('newsletter key loaded', NEWSLETTER_API_KEY);
 var events = [];
 var rsvps = [];
 
+// Offline-friendly events feature
+
+function showOfflineMessage(message) {
+  var offlineMessage = document.getElementById('offline-message');
+
+  offlineMessage.textContent = message;
+  offlineMessage.hidden = false;
+}
+
+function hideOfflineMessage() {
+  var offlineMessage = document.getElementById('offline-message');
+
+  offlineMessage.textContent = '';
+  offlineMessage.hidden = true;
+}
+
 function loadEvents() {
+
   fetch('data/events.json')
     .then(function (response) {
+
+      if (!response.ok) {
+        throw new Error('Unable to load events');
+      }
+
       return response.json();
     })
     .then(function (data) {
+
+      // Save the latest events for offline use
+      localStorage.setItem('savedEvents', JSON.stringify(data));
+
       events = data;
+
       sortEvents();
       renderEvents(events);
       fillEventSelect();
-      console.log('events', events);
+
+      hideOfflineMessage();
+
+      console.log('Events loaded successfully');
+
+    })
+    .catch(function (error) {
+
+      console.log('Unable to fetch events:', error);
+
+      // Retrieve previously saved events
+      var savedEvents = localStorage.getItem('savedEvents');
+
+      if (savedEvents) {
+
+        try {
+          events = JSON.parse(savedEvents);
+
+          if (!Array.isArray(events)) {
+            throw new Error('Invalid saved events');
+          }
+
+          sortEvents();
+          renderEvents(events);
+          fillEventSelect();
+
+          showOfflineMessage(
+            'You are offline or unable to connect. Showing previously saved events.'
+          );
+
+        } catch (storageError) {
+
+          showOfflineMessage(
+            'Unable to load saved events.'
+          );
+
+        }
+
+      } else {
+
+        showOfflineMessage(
+          'Unable to load events. No saved events are available.'
+        );
+
+      }
+
     });
 }
 
