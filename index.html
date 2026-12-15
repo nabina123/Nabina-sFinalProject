@@ -31,12 +31,15 @@
     <button class="filter-btn" data-category="Sports"><span>Sports</span></button>
   </div>
 
-  <div id="events"></div>
+  <!-- Offline status message -->
+<div id="offline-message" class="offline-message" role="status" aria-live="polite" hidden></div>
+
+<div id="events"></div>
 
   <div style="clear:both"></div>
 
   <h4 id="rsvp">RSVP for an event</h4>
-  --added field as required and type of field
+  <!--added field as required and type of field -->
 <form id="rsvp-form">
   <input type="text" id="name" placeholder="Your name" required>
   <input type="email" id="email" placeholder="Email" required>
