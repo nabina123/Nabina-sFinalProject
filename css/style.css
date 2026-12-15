@@ -184,3 +184,7 @@ body {
 .offline-message[hidden] {
   display: none;
 }
+/* Reserve space while events are loading */
+#events {
+  min-height: 320px;
+}
