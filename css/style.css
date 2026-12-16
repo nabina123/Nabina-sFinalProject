@@ -126,7 +126,7 @@ body {
   margin-top: 10px;
   cursor: pointer;
 }
-
+/* Ensure all RSVP form fields have consistent widths */
 #rsvp-form input,
 #rsvp-form select,
 #rsvp-form textarea {
@@ -136,6 +136,7 @@ body {
   margin-bottom: 12px;
   font-size: 16px;
   border: 1px solid #dddddd;
+  box-sizing: border-box
 }
 
 .submit {
