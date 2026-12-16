@@ -68,9 +68,14 @@
   <h4 id="rsvp">RSVP for an event</h4>
   <!--added field as required and type of field -->
 <form id="rsvp-form">
+   <!-- Added labels for accessibility -->
+  <label for="name">Your Name</label>
   <input type="text" id="name" placeholder="Your name" required>
+  <label for="email">Email Address</label>
   <input type="email" id="email" placeholder="Email" required>
+  <label for="event-select">Select Event</label>
   <select id="event-select" required></select>
+  <label for="message">Additional Message (Optional)</label>
   <textarea id="message" placeholder="Anything we should know?"></textarea>
   <button type="submit" class="submit">Send RSVP</button>
 </form>
