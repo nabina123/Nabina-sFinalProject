@@ -293,3 +293,16 @@
 **Severity:** High
 -------------------------------------------
 
+## Issue 18: Incorrect Event Availability Due to Assignment Operator
+
+**What:** The event availability is displayed incorrectly because the available spots value is set to 0 instead of being compared with 0.
+
+**Where:** `js/app.js`, `renderEvents()` function.
+
+**Evidence:** The code uses `if (ev.spotsLeft = 0)` instead of `if (ev.spotsLeft === 0)`, causing events to incorrectly display "0 spots left".
+
+**Who it affects:** Users checking event availability before deciding to RSVP.
+
+**Root cause:** The assignment operator (`=`) is used instead of the strict equality operator (`===`). This changes the `spotsLeft` value to 0 and causes incorrect availability information.
+
+**Severity:** High
