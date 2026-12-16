@@ -24,7 +24,7 @@
 
 **Severity:** low
 
----
+-------------------------------------------
 
 ## Issue 2: Search Is Case-Sensitive
 
@@ -40,7 +40,7 @@
 
 **Severity:** Medium
 
----
+-------------------------------------------
 
 ## Issue 3: Form Fields Do Not Have Labels
 
@@ -56,7 +56,7 @@
 
 **Severity:** low
 
----
+-------------------------------------------
 
 ## Issue 4: Form Fields Are Not Required
 
@@ -72,7 +72,7 @@
 
 **Severity:** High
 
----
+-------------------------------------------
 
 ## Issue 5: Form Fields Accept Only Spaces
 
@@ -88,7 +88,7 @@
 
 **Severity:** High
 
----
+-------------------------------------------
 
 ## Issue 6: Search Does Not Include Event Description
 
@@ -104,7 +104,7 @@
 
 **Severity:** Medium
 
----
+-------------------------------------------
 
 ## Issue 7: Mixed Content on Deployed Website
 
@@ -120,7 +120,7 @@
 
 **Severity:** medium
 
----
+-------------------------------------------
 
 ## Issue 8: RSVP Data Causes Invalid JSON Error
 
@@ -136,7 +136,7 @@
 
 **Severity:** High
 
----
+-------------------------------------------
 
 ## Issue 9: Dropdown Width Is Inconsistent with Other Form Fields
 
@@ -152,7 +152,7 @@
 
 **Severity:** Medium
 
----
+-------------------------------------------
 
 ## Issue 10: User Input Is Rendered as HTML
 
@@ -168,7 +168,7 @@
 
 **Severity:** High
 
----
+-------------------------------------------
 
 ## Issue 11: API Key Is Exposed in Client-Side JavaScript
 
@@ -186,7 +186,7 @@
 
 **Note:** The current value is labelled `DEMO-KEY-not-real-123`, so the demonstrated key appears to be a non-real/demo value. The security concern applies if a real credential is stored this way.
 
----
+-------------------------------------------
 
 ## Issue 12: No Keyboard Focus Indicator
 
@@ -202,7 +202,7 @@
 
 **Severity:** Medium
 
----
+-------------------------------------------
 
 ## Issue 13: Document Does Not Have a Meta Description
 
@@ -218,7 +218,7 @@
 
 **Severity:** Low
 
----
+-------------------------------------------
 
 ## Issue 14: Layout Shifts Occur During Page Load
 
@@ -233,6 +233,7 @@
 **Root cause:** The exact layout-shift culprit has not yet been confirmed. Dynamically inserted event content is a possible contributor because the events container changes after the initial page render.
 
 **Severity:** Medium
+-------------------------------------------
 
 ## Issue  15: Email Field Does Not Validate Input Type
 
@@ -247,7 +248,7 @@
 **Root cause:** The email input is defined as a text field and no email-format validation is implemented.
 
 **Severity:** Medium
-
+-------------------------------------------
 ## Issue 16: Logo Image Missing Alt Attribute
 
 **What:** The website logo does not have an alt attribute.
@@ -262,7 +263,7 @@
 **Root cause:** The alt attribute was not included in the image element.
 
 **Severity:** Medium
-
+-------------------------------------------
 ## Issue 17: HTML Element Missing Language Attribute
 
 **What:** The HTML document does not specify the language of the website.
@@ -276,3 +277,19 @@
 **Root cause:** The `lang` attribute was not added to the HTML element.
 
 **Severity:** Medium
+-------------------------------------------
+## Issue 18: Incorrect Event Availability Due to Assignment Operator
+
+**What:** The event availability is displayed incorrectly because the number of available spots is changed to 0 instead of being checked.
+
+**Where:** `js/app.js`, `renderEvents()` function.
+
+**Evidence:** The code uses `if (ev.spotsLeft = 0)` instead of `if (ev.spotsLeft === 0)`.
+
+**Who it affects:** Users checking event availability before deciding to RSVP.
+
+**Root cause:** The assignment operator (`=`) is used instead of the strict equality operator (`===`). This changes the value of `spotsLeft` to 0 and causes incorrect availability information.
+
+**Severity:** High
+-------------------------------------------
+
