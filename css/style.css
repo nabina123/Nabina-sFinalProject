@@ -218,7 +218,7 @@ body {
 
 #close-dialog {
   float: right;
-  background: #2e7d6b;
+  background: red;
   color: white;
   border: none;
   padding: 8px 12px;
@@ -243,6 +243,27 @@ body {
 
 .view-details-btn:focus-visible,
 #close-dialog:focus-visible {
+  outline: 3px solid #e57373;
+  outline-offset: 3px;
+}
+
+/* Get Ticket button */
+#get-ticket-btn {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#get-ticket-btn:hover {
+  background-color: rgb(49, 49, 96)
+}
+
+#get-ticket-btn:focus-visible {
   outline: 3px solid #e57373;
   outline-offset: 3px;
 }
