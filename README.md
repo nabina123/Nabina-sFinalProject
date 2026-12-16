@@ -71,58 +71,6 @@ I added an offline-friendly event-data fallback using `localStorage`. After even
 
 **Limitation:** Saving event data in `localStorage` does not by itself guarantee that the entire website can be reopened or refreshed while fully offline. That would also require caching the application files.
 
-## 5. Decision Log
-
-### Decision 1: Event Details Presentation
-
-**Options considered:**
-- Display every detail directly on each event card.
-- Display additional information in a JavaScript popup.
-
-**Decision:** Use an Event Details popup.
-
-**Why:** A popup keeps the event cards less crowded while allowing users to view more information on demand.
-
-### Decision 2: Offline Event Storage
-
-**Options considered:**
-- Fetch events each time without storing a copy.
-- Save successfully loaded event data using `localStorage`.
-
-**Decision:** Save a copy of the events using `localStorage`.
-
-**Why:** Previously loaded events remain available to the running application when a later network request fails.
-
-### Decision 3: Handling a Failed Event Request
-
-**Options considered:**
-- Show only an error message when the request fails.
-- Show saved events together with a clear offline/fallback message.
-
-**Decision:** Display saved events with a message explaining that current data could not be loaded.
-
-**Why:** Visitors can still browse event information while understanding that it may be outdated.
-
-## 6. Challenges & Solutions
-
-### Challenge 1: Offline Event Access
-
-**Challenge:** The events list originally depended on successfully fetching `data/events.json`. If the request failed, the application could not load the event list from that request.
-
-**Solution:** I added a `localStorage` fallback to save events after a successful load and retrieve the saved copy if a later fetch fails. The page also displays an explanatory message.
-
-### Challenge 2: RSVP Data Storage Error
-
-**Challenge:** The Console showed `"[object Object]" is not valid JSON` when the application tried to read RSVP information from `localStorage`.
-
-**Solution:** I changed the saving code to use `JSON.stringify(rsvps)` so the stored array can be read with `JSON.parse()`. Previously stored invalid values may need to be cleared from the browser.
-
-### Challenge 3: Case-Sensitive Event Search
-
-**Challenge:** Searching for `pottery` did not return the same result as searching for `Pottery`.
-
-**Solution:** I updated the search comparison to convert both the search term and event title to lowercase before checking for a match.
-
 ## 7. Project Status
 
 The project includes an audit of the original website, bug-fix work, and feature improvements. Findings are tracked in `AUDIT.md`. 

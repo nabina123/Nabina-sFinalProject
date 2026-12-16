@@ -38,6 +38,27 @@
 <div id="events" aria-live="polite">
   <p>Loading events...</p>
 </div>
+<!-- Event Details Popup -->
+  <dialog id="event-dialog" aria-labelledby="dialog-title">
+
+    <button type="button" id="close-dialog">Close ×</button>
+
+    <h2 id="dialog-title"></h2>
+
+    <p><strong>Date:</strong> <span id="dialog-date"></span></p>
+
+    <p><strong>Location:</strong> <span id="dialog-location"></span></p>
+
+    <p><strong>Category:</strong> <span id="dialog-category"></span></p>
+
+    <p><strong>Available Spots:</strong> <span id="dialog-spots"></span></p>
+
+    <h3>Description</h3>
+    <p id="dialog-description"></p>
+
+  </dialog>
+
+
 
   <div style="clear:both"></div>
 
