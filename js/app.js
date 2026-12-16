@@ -2,8 +2,8 @@
 // v0.3 - last updated by contractor
 
 // TODO: move this somewhere safe before launch
-var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
+// Removed unused demo API key and console logging to avoid exposing credentials in client-side code.
+
 
 var events = [];
 var rsvps = [];
