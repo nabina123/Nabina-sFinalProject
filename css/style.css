@@ -188,3 +188,82 @@ body {
 #events {
   min-height: 320px;
 }
+
+/* Event Details Popup */
+
+#event-dialog {
+  width: 90%;
+  max-width: 500px;
+  padding: 25px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  box-sizing: border-box;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+#event-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#dialog-title {
+  color: #2e7d6b;
+  margin-top: 0;
+}
+
+#dialog-description {
+  line-height: 1.6;
+}
+
+#close-dialog {
+  float: right;
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.view-details-btn {
+  display: inline-block;
+  background: white;
+  color: #2e7d6b;
+  border: 2px solid #2e7d6b;
+  padding: 8px 12px;
+  margin: 10px 0 0 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.view-details-btn:hover {
+  background: #e8f5f1;
+}
+
+.view-details-btn:focus-visible,
+#close-dialog:focus-visible {
+  outline: 3px solid #e57373;
+  outline-offset: 3px;
+}
+
+/* Get Ticket button */
+#get-ticket-btn {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#get-ticket-btn:hover {
+  background-color: rgb(49, 49, 96)
+}
+
+#get-ticket-btn:focus-visible {
+  outline: 3px solid #e57373;
+  outline-offset: 3px;
+}

@@ -1,7 +1,7 @@
 // Neighbourly events app
 // v0.3 - last updated by contractor
 
-// TODO: move this somewhere safe before launch
+
 // Removed unused demo API key and console logging to avoid exposing credentials in client-side code.
 
 
@@ -119,10 +119,65 @@ function renderEvents(list) {
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
         <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
-      </div>
-    `;
+        <button type="button"class="view-details-btn"data-event-id="${ev.id}">View Details</button>`;
   }
 }
+
+// Event Details Popup Feature
+
+function showEventDetails(eventId) {
+
+  var selectedEvent = events.find(function (event) {
+    return String(event.id) === String(eventId);
+  });
+
+  if (!selectedEvent) {
+    console.error('Event not found');
+    return;
+  }
+
+  document.getElementById('dialog-title').textContent =
+    selectedEvent.title;
+
+  document.getElementById('dialog-date').textContent =
+    selectedEvent.date;
+
+  document.getElementById('dialog-location').textContent =
+    selectedEvent.location;
+
+  document.getElementById('dialog-category').textContent =
+    selectedEvent.category;
+
+  document.getElementById('dialog-spots').textContent =
+    Number(selectedEvent.spotsLeft) === 0
+      ? 'Full'
+      : selectedEvent.spotsLeft + ' spots left';
+
+  document.getElementById('dialog-description').textContent =
+    selectedEvent.description;
+
+  document.getElementById('event-dialog').showModal();
+}
+
+
+// Handle clicks on dynamically created buttons
+document.getElementById('events').addEventListener('click', function (e) {
+
+  var button = e.target.closest('.view-details-btn');
+
+  if (button) {
+    showEventDetails(button.dataset.eventId);
+  }
+
+});
+
+
+// Close the popup
+document.getElementById('close-dialog').addEventListener('click', function () {
+
+  document.getElementById('event-dialog').close();
+
+});
 
 function fillEventSelect() {
   var select = document.getElementById('event-select');
