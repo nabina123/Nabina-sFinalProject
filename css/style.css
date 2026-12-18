@@ -7,8 +7,10 @@ body {
   color: #333333;
 }
 
-*:focus {
-  outline: none;
+/* Improve keyboard accessibility */
+:focus-visible {
+  outline: 3px solid #e57373;
+  outline-offset: 3px;
 }
 
 #header {

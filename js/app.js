@@ -198,9 +198,14 @@ document.getElementById('search').addEventListener('input', function () {
 
   for (var i = 0; i < events.length; i++) {
     //added toLowercase so that the search is not case sensitive
-    if (events[i].title.toLowerCase().includes(term)) {
-      results.push(events[i]);
-    }
+    // Search events by title or description
+    if (
+      events[i].title.toLowerCase().includes(term) ||
+      events[i].description.toLowerCase().includes(term)
+    ) {
+    results.push(events[i]);
+}
+
   }
 
   renderEvents(results);
