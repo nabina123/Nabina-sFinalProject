@@ -2,10 +2,20 @@
 
 ## Lighthouse Audit Results
 
+### Before Improvements
+
 - **Performance:** 81
 - **Accessibility:** 56
 - **Best Practices:** 73
 - **SEO:** 82
+
+### After Improvements
+
+- **Performance:** 100 
+- **Accessibility:** 91
+- **Best Practices:** 100
+- **SEO:** 100
+
 
 ## Issues
 # Project Audit
