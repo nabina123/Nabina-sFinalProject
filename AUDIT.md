@@ -293,7 +293,7 @@
 **Severity:** High
 -------------------------------------------
 
-## Issue 18: Incorrect Event Availability Due to Assignment Operator
+## Issue 19: Incorrect Event Availability Due to Assignment Operator
 
 **What:** The event availability is displayed incorrectly because the available spots value is set to 0 instead of being compared with 0.
 
